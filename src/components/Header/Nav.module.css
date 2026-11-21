@@ -5,22 +5,54 @@
     justify-content: center;
 }
 
+.navHeader {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
 .itemNav {
+    display: inline-block;
+    vertical-align: middle;
     padding: 0.5rem 1.8rem;
     font-size: 1.5rem;
-    border-radius: var(--border-radius-xl);
     color: var(--white-color);
-    transition: 0.3s ease;
     white-space: nowrap;
+    text-decoration: none;
+
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1px) translateZ(0);
+    transition: color 0.3s ease;
 }
 
-.itemNav:hover {
-    color: var(--primary-color);
-    background-color: var(--yellow-color);
+.itemNav span {
+    display: inline-block; /* Necesario para que funcione transform en un span */
+    transition: transform 0.3s ease;
 }
 
-.navHeader {
- display: flex;
-    align-items: center; /* Alinea verticalmente Categories con Home, Offers, etc. */
-    gap: 1rem;
+.itemNav:hover span {
+    transform: scale(1.15);
+}
+
+.itemNav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 51%;
+    right: 51%;
+    bottom: 0;
+    background: var(--yellow-color);
+    height: 4px;
+    transition: left 0.3s ease-out, right 0.3s ease-out;
+}
+
+.itemNav:hover::before,
+.itemNav.active::before {
+    left: 0;
+    right: 0;
 }

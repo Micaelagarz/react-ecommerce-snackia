@@ -32,7 +32,7 @@ const CategoriesMenu = () => {
         />
       </div>
 
-     <div className={styles.dropDownWrapper}>
+      <div className={styles.dropDownWrapper}>
         <div className={styles.dropDownClip}>
           <ul className={`${styles.dropDownList} ${isOpen ? styles.open : ""}`}>
             {CATEGORIES.map((category) => (
@@ -42,7 +42,7 @@ const CategoriesMenu = () => {
                   className={styles.category}
                   onClick={() => setIsOpen(false)}
                 >
-                  {category.label}
+                  <span>{category.label}</span>
                 </Link>
               </li>
             ))}

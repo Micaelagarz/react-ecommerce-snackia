@@ -116,7 +116,7 @@
     height: 0.02rem;
     border: none;
     background-color: var(--line-color);
-    margin: 0.4rem 0;
+    margin: 1.2rem 0 0.5rem 0;
 }
 
 .registerText {
@@ -131,28 +131,26 @@
 .loggedContent {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
     text-align: left;
 }
 
 .userEmail {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     font-weight: 600;
-    color: var(--primary-color);
+    color: var(--black-color);
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 1rem 0 0 1rem;
 }
 
 .dropdownItem {
-    font-size: 1.4rem;
-    color: var(--main-text);
-    text-decoration: none;
-    padding: 0.4rem 0;
-    transition: color 0.2s ease;
-    display: block;
-    width: 100%;
-    text-align: left;
+display: block;
+  color: var(--main-text);
+  border-radius: var(--border-radius-xl);
+  padding-top: 1.5rem;
+  padding-left: 1rem;
+  font-size: 1.5rem;
+  text-decoration: none;
 }
 
 .dropdownItem:hover {
@@ -164,12 +162,12 @@
     border: none;
     cursor: pointer;
     font-family: inherit;
-    color: #d9534f;
+    color: var(--red-color);
     margin-top: 0.4rem;
 }
 
 .logoutBtn:hover {
-    color: #b52b27;
+    color: var(--red-color);
 }
 
 .loaderContainer {

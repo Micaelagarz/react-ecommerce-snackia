@@ -3,7 +3,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 
 const SearchBar = () => {
-
     return (
         <div className={styles.searchSection}>
             <input type="text"
@@ -16,4 +15,4 @@ const SearchBar = () => {
     );
 }
 
-export default SearchBar; 
+export default SearchBar;

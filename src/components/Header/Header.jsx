@@ -16,9 +16,7 @@ function Header() {
             <FontAwesomeIcon icon={faSeedling} />
             <h2 className={styles.logoText}>Snackia</h2>
           </a>
-
           <SearchBar />
-
           <div className={styles.userActions}>
             <UserMenu />
             <CartWidget />
