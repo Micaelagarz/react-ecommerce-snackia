@@ -25,7 +25,7 @@ const CategoriesMenu = () => {
       onMouseLeave={() => setIsOpen(false)}
     >
       <div className={styles.trigger}>
-        <span>Categories</span>
+        <span className={styles.categoryTitle}>Categories</span>
         <FontAwesomeIcon
           icon={faAngleDown}
           className={`${styles.iconAngle} ${isOpen ? styles.rotate : ""}`}

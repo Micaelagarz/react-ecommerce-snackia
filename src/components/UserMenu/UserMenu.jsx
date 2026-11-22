@@ -70,17 +70,17 @@ const UserMenu = () => {
                 <p className={styles.dropdownTitle}>Already have an account?</p>
                 <Link
                   to="/login"
-                  className={styles.btnPrimary}
+                  className={styles.loginButton}
                   onClick={() => setIsOpen(false)}
                 >
                   Log in
                 </Link>
-                <hr className={styles.divider} />
+                <hr className={styles.divider}></hr>
                 <p className={styles.registerText}>
                   Don't have an account yet?{" "}
                   <Link
                     to="/register"
-                    className={styles.linkRegister}
+                    className={styles.registerButton}
                     onClick={() => setIsOpen(false)}
                   >
                     Sign up
@@ -93,7 +93,7 @@ const UserMenu = () => {
                 <p className={styles.userEmail} title={user.email}>
                   {user.email}
                 </p>
-                <hr className={styles.divider} />
+                <hr className={styles.dividerGuest} />
                 <Link
                   to="/profile"
                   className={styles.dropdownItem}
@@ -131,7 +131,7 @@ const UserMenu = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className={`${styles.dropdownItem} ${styles.logoutBtn}`}
+                  className={styles.logoutBtn}
                 >
                   Log out
                 </button>

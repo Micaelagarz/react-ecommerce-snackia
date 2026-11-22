@@ -59,7 +59,7 @@
   box-shadow: 0 0 0 3px rgba(32, 106, 117, 0.15);
 }
 
-/* Mensajes de error de react-hook-form */
+/* react-hook-form error messages */
 .inputSection span {
   font-size: 1.3rem;
   color: #d93025;
@@ -98,7 +98,7 @@
   padding-top: 1.8rem;
   border-top: 1px solid var(--line-color);
   text-align: center;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   color: var(--main-text);
 }
 
@@ -112,4 +112,45 @@
 .logInContainer form a:hover {
   text-decoration: underline;
   opacity: 0.85;
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.passwordWrapper input {
+  width: 100%;
+  padding-right: 3.5rem; 
+}
+
+.togglePasswordBtn {
+  position: absolute;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--main-text);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.togglePasswordBtn:hover {
+  color: var(--primary-color);
+}
+
+.eye{
+  padding: 0.5rem;
+  font-size: 1.6rem;
+}
+
+.passwordWrapper input::placeholder {
+  font-size: 2.5rem;
+  line-height: 1;
 }
