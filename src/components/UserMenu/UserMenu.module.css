@@ -42,10 +42,10 @@
     position: absolute;
     top: calc(100% + 0.5rem);
     left: 50%;
-    transform: translateX(-50%);
     padding: 0 2rem 2.5rem 2rem;
     pointer-events: none;
     z-index: 1000;
+    transform: translateX(-50%);
 }
 
 .dropdownWrapper.open {
@@ -61,6 +61,7 @@
     height: 0.8rem;
     background-color: var(--white-color);
     transform: translateX(-50%) rotate(45deg) scale(0);
+    
     transition: transform 0.2s ease-in-out;
     z-index: 2;
 }

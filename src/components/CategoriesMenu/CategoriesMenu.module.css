@@ -89,10 +89,10 @@
 .category {
   display: block;
   color: var(--main-text);
-  padding: 1rem;
+  padding:0.6rem 1rem;
   font-size: 1.5rem;
   text-decoration: none;
-
+  margin-bottom:1rem;
   /* Base exacta de hvr-underline-from-left */
   position: relative;
   overflow: hidden;
