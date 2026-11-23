@@ -1,46 +1,56 @@
-import { useState } from 'react';
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import LoginForm from './LoginForm';
+import { useAuth } from "../../context/AuthContext"; // Ajustá esta ruta si es distinta
+import LoginForm from "./LoginForm";
 
 const LoginContainer = () => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [authError, setAuthError] = useState("");
 
-    const navigate = useNavigate();
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        defaultValues: {
-            email: '',
-            password: ''
-        }
-    });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
 
-    const handleLogin = (data) => {
+  const handleLogin = async (data) => {
+    setAuthError(""); // Limpia el error anterior al reintentar
 
-        const auth = getAuth();
+    try {
+      await login(data.email, data.password);
+      navigate("/");
+    } catch (error) {
+      console.error("Login error:", error.code, error.message);
 
-        signInWithEmailAndPassword(auth, data.email, data.password)
-            .then((userCredential) => {
-                const user = userCredential.user;
-                console.log("logged-in user:", user);
-                alert("Successfull login!");
-                navigate('/');
-            })
-            .catch((error) => {
-                const errorCode = error.code;
-                const errorMessage = error.message;
-                console.error("Login error:", errorCode, errorMessage);
-                alert("Error: " + errorMessage);
-            });
+      if (
+        error.code === "auth/invalid-credential" ||
+        error.code === "auth/user-not-found" ||
+        error.code === "auth/wrong-password"
+      ) {
+        setAuthError("Invalid email or password.");
+      } else if (error.code === "auth/too-many-requests") {
+        setAuthError("Too many failed attempts. Please try again later.");
+      } else {
+        setAuthError("An error occurred. Please try again.");
+      }
+    }
+  };
 
-    };
-
-    return (
-        <LoginForm
-            register={register}
-            handleSubmit={handleSubmit(handleLogin)}
-            errors={errors}
-        />
-    )
-}
+  return (
+    <LoginForm
+      register={register}
+      handleSubmit={handleSubmit(handleLogin)}
+      errors={errors}
+      authError={authError}
+    />
+  );
+};
 
 export default LoginContainer;

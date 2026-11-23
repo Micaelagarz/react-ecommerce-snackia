@@ -4,16 +4,17 @@ import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 
-const LoginForm = ({ register, handleSubmit, errors }) => {
+const LoginForm = ({ register, handleSubmit, errors, authError }) => {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className={`${styles.logInContainer} container`}>
       <h2> Login </h2>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <div className={styles.inputSection}>
-          <label>Enter your email</label>
+          <label htmlFor="email">Enter your email</label>
           <input
+            id="email"
             type="email"
             placeholder="e.g. name@example.com"
             {...register("email", {
@@ -27,12 +28,15 @@ const LoginForm = ({ register, handleSubmit, errors }) => {
               },
             })}
           />
-          {errors.email && <span>{errors.email.message}</span>}
+          {errors.email && (
+            <span className={styles.errorMessage}>{errors.email.message}</span>
+          )}
         </div>
         <div className={styles.inputSection}>
-          <label>Enter your password</label>
+          <label htmlFor="password">Enter your password</label>
           <div className={styles.passwordWrapper}>
             <input
+              id="password"
               type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               {...register("password", {
@@ -54,9 +58,17 @@ const LoginForm = ({ register, handleSubmit, errors }) => {
               />
             </button>
           </div>
-          {errors.password && <span>{errors.password.message}</span>}
+          {errors.password && (
+            <span className={styles.errorMessage}>
+              {errors.password.message}
+            </span>
+          )}
         </div>
-
+        {authError && (
+          <span className={`${styles.authError} ${styles.errorMessage}`}>
+            {authError}
+          </span>
+        )}
         <button type="submit">Log in</button>
 
         <p>

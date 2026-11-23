@@ -34,6 +34,11 @@
   color: var(--main-text);
 }
 
+.inputSection label::after{
+  content: " *";
+  color: var(--red-color);
+}
+
 .inputSection input {
   width: 100%;
   padding: 1.2rem 1.6rem;
@@ -59,11 +64,16 @@
   box-shadow: 0 0 0 3px rgba(32, 106, 117, 0.15);
 }
 
-/* react-hook-form error messages */
 .inputSection span {
   font-size: 1.3rem;
-  color: #d93025;
+  color: var(--red-color);
   margin-top: 0.2rem;
+  padding-left: 0.8rem;
+}
+
+.authError{
+  font-size: 1.3rem;
+  color:var(--red-color);
   padding-left: 0.8rem;
 }
 
@@ -153,4 +163,23 @@
 .passwordWrapper input::placeholder {
   font-size: 2.5rem;
   line-height: 1;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.errorMessage {
+  color: var(--red-color);
+  font-size: 1.25rem;
+  display: block;
+  margin-top: 4px;
+  animation: fadeInSlide 0.25s ease-out forwards;
 }

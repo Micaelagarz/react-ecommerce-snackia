@@ -29,6 +29,11 @@
   margin-bottom: 0.6rem;
 }
 
+.groupForm label::after {
+  content: " *";
+  color: var(--red-color);
+}
+
 .groupForm label:first-of-type {
   margin-top: 0;
 }
@@ -121,4 +126,34 @@
 .groupForm a:hover {
   text-decoration: underline;
   opacity: 0.85;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mensajes de validación por campo */
+.groupForm span {
+  font-size: 1.3rem;
+  color: #d93025;
+  margin-top: 0.5rem;
+  padding-left: 0.8rem;
+  line-height: 1.4;
+  animation: fadeInSlide 0.25s ease-out forwards;
+}
+
+
+.groupForm button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  transform: none;
 }

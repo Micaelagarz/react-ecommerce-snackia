@@ -3,6 +3,7 @@ import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import RegisterForm from "./RegisterForm";
+import { toast } from "sonner";
 
 const RegisterContainer = () => {
   const navigate = useNavigate();
@@ -11,8 +12,9 @@ const RegisterContainer = () => {
     register,
     handleSubmit,
     watch,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm({
+    mode: "onChange",
     defaultValues: {
       email: "",
       password: "",
@@ -26,6 +28,7 @@ const RegisterContainer = () => {
 
     try {
       await createUserWithEmailAndPassword(auth, data.email, data.password);
+      toast.success("Account created successfully! Welcome.");
       navigate("/");
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {
@@ -53,6 +56,7 @@ const RegisterContainer = () => {
       errors={errors}
       watch={watch}
       firebaseError={firebaseError}
+      isValid={isValid}
     />
   );
 };

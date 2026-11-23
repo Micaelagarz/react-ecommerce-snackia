@@ -7,33 +7,39 @@ const RegisterForm = ({
   errors,
   watch,
   firebaseError,
+  isValid,
 }) => {
   return (
     <div className={`${styles.registerContainer} container`}>
       <h2>Create a new account</h2>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate autoComplete="off">
         <div className={styles.groupForm}>
-          <label>Enter your email address</label>
+          <label htmlFor="email">Enter your email address</label>
           <input
+            id="email"
             type="email"
             placeholder="e.g. name@example.com"
+            autoComplete="off"
             {...register("email", {
               required: {
                 value: true,
                 message: "You must enter an email address",
               },
               pattern: {
-                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                value:
+                  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com(\.[a-zA-Z]{2})?$/,
                 message: "Please, enter a valid email format.",
               },
             })}
           />
           {errors.email && <span>{errors.email.message}</span>}
 
-          <label>Create a password</label>
+          <label htmlFor="password">Create a password</label>
           <input
+            id="password"
             type="password"
             placeholder="********"
+            autoComplete="new-password"
             {...register("password", {
               required: {
                 value: true,
@@ -45,14 +51,17 @@ const RegisterForm = ({
                 message:
                   "The password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a symbol.",
               },
+              deps: ["confirmPassword"], // Fuerza a re-validar confirmPassword si cambia password
             })}
           />
           {errors.password && <span>{errors.password.message}</span>}
 
-          <label>Confirm password</label>
+          <label htmlFor="confirmPassword">Confirm password</label>
           <input
+            id="confirmPassword"
             type="password"
             placeholder="********"
+            autoComplete="new-password"
             {...register("confirmPassword", {
               required: {
                 value: true,
@@ -70,7 +79,9 @@ const RegisterForm = ({
             <span className={styles.firebaseError}>{firebaseError}</span>
           )}
 
-          <button type="submit">Sign up</button>
+          <button type="submit" disabled={!isValid}>
+            Sign up
+          </button>
           <p>
             Do you already have an account? <Link to="/login">Log in here</Link>
           </p>
