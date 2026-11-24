@@ -127,7 +127,7 @@ const UserMenu = () => {
                     </Link>
                   </>
                 )}
-
+                <hr className={styles.divider}></hr>
                 <button
                   type="button"
                   onClick={handleLogout}

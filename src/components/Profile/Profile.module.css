@@ -1,0 +1,136 @@
+.profileLayout {
+  display: grid;
+  grid-template-columns: 24rem 1fr;
+  gap: 2.8rem;
+  max-width: 96rem;
+  margin: 4rem auto;
+  align-items: start;
+}
+
+.divider {
+  width: 100%;
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--line-color);
+  margin: 1.2rem 0;
+}
+
+.sidebar {
+  background-color: var(--white-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  border: 1px solid var(--line-color);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarTitle {
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.navItem {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.4rem;
+  font-size: 1.5rem;
+  font-family: inherit;
+  color: var(--main-text);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navItem:hover {
+  color: var(--primary-color);
+  background-color: var(--select-color);
+  font-weight: 500;
+}
+
+.active {
+  background-color: var(--select-color);
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.logoutBtn {
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  font-family: inherit;
+  color: var(--red-color);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.logoutBtn:hover {
+  background-color: var(--select-color);
+  border-radius: var(--border-radius-xl);
+}
+
+.logoutBtn:active {
+  transform: scale(0.98);
+}
+
+.contentPanel {
+  background-color: var(--white-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  border: 1px solid var(--line-color);
+  padding: 3.2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 28rem;
+}
+
+.contentPanel h2 {
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.welcome {
+  font-size: 1.6rem;
+  color: var(--main-text);
+  margin: 0;
+  word-break: break-word;
+}
+
+.welcome span {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.emptyState {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .profileLayout {
+    grid-template-columns: 1fr;
+  }
+}
