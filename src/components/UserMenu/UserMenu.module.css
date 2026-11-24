@@ -28,6 +28,7 @@
 }
 
 .userLabelSlot {
+    height: 2.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -35,6 +36,9 @@
 
 .userText {
     font-size: 1.5rem;
+    line-height: 2.2rem;
+    margin: 0;
+    white-space: nowrap;
 }
 
 .iconAngle {
