@@ -9,9 +9,7 @@ const ItemList = ({ products }) => {
 
   const handleAddToCart = (selectedProduct, quantity) => {
     addToCart(selectedProduct, quantity);
-    toast.success(
-      `Added ${quantity} × ${selectedProduct.title} to your cart`
-    );
+    toast.success(`Added ${selectedProduct.title} to your cart`);
   };
 
   return (

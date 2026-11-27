@@ -22,6 +22,7 @@ function App() {
       <Toaster
         position="bottom-right"
         expand={true}
+        duration={2000}
         toastOptions={{
           classNames: {
             toast: toastStyles.toastBase,
