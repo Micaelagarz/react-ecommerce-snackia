@@ -25,7 +25,6 @@
   margin: 1.2rem 0 2rem 0;
 }
 
-/* --- Lista apilada con scroll --- */
 .list {
   display: flex;
   flex-direction: column;
@@ -53,7 +52,6 @@
   padding-bottom: 0;
 }
 
-/* --- Imagen + Info al lado --- */
 .productLink {
   display: flex;
   align-items: center;
@@ -97,7 +95,6 @@
   margin: 0;
 }
 
-/* --- Botones de acción --- */
 .actions {
   display: flex;
   align-items: center;
@@ -143,7 +140,6 @@
   transform: scale(0.98);
 }
 
-/* --- Estado vacío --- */
 .emptyContainer {
   display: flex;
   flex-direction: column;

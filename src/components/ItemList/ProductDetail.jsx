@@ -102,7 +102,6 @@ const ProductDetail = () => {
       </Link>
 
       <article className={styles.detailCard}>
-        {/* Columna izquierda: imagen y botón de favoritos */}
         <div className={styles.imageWrapper}>
           <div className={styles.favWrapper}>
             <FavoriteButton product={product} />
@@ -110,7 +109,6 @@ const ProductDetail = () => {
           <img src={image} alt={title} className={styles.productImage} />
         </div>
 
-        {/* Columna derecha: información, precio y compra */}
         <div className={styles.infoWrapper}>
           {product.category && (
             <span className={styles.categoryBadge}>{product.category}</span>
@@ -135,7 +133,6 @@ const ProductDetail = () => {
             <p className={styles.description}>{product.description}</p>
           )}
 
-          {/* Estado de stock */}
           <div className={styles.stockRow}>
             {isOutOfStock ? (
               <span className={styles.outOfStock}>
@@ -149,7 +146,6 @@ const ProductDetail = () => {
             )}
           </div>
 
-          {/* Selector de cantidad + Botón agregar */}
           <div className={styles.purchaseActions}>
             <div className={styles.quantitySelector}>
               <button

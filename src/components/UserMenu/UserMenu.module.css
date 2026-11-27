@@ -253,7 +253,6 @@
   }
 }
 
-/* --- Responsive: Solo ícono de usuario en Tablet y Móvil --- */
 @media (max-width: 900px) {
   .navIconUser {
     min-width: auto;
@@ -266,7 +265,6 @@
     display: none;
   }
 
-  /* Evita que el menú desplegable se corte contra el borde derecho en pantallas chicas */
   .dropdownWrapper {
     left: auto;
     right: -6rem;

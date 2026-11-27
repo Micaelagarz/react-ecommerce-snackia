@@ -46,7 +46,6 @@ const CategoriesMenu = () => {
         />
       </div>
 
-      {/* Fondo oscuro solo en móvil/tablet al abrir el panel lateral */}
       {isOpen && (
         <div
           className={styles.backdrop}

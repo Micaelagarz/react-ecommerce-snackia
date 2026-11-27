@@ -63,7 +63,6 @@
   box-shadow: 0 0 0 3px rgba(32, 106, 117, 0.15);
 }
 
-/* Mensajes de validación por campo */
 .groupForm span {
   font-size: 1.3rem;
   color: #d93025;
@@ -72,7 +71,6 @@
   line-height: 1.4;
 }
 
-/* Destacado sutil para errores generales de Firebase */
 .firebaseError {
   margin-top: 1.4rem;
   padding: 1rem 1.2rem;
@@ -139,7 +137,6 @@
   }
 }
 
-/* Mensajes de validación por campo */
 .groupForm span {
   font-size: 1.3rem;
   color: #d93025;
@@ -148,7 +145,6 @@
   line-height: 1.4;
   animation: fadeInSlide 0.25s ease-out forwards;
 }
-
 
 .groupForm button[type="submit"]:disabled {
   opacity: 0.5;

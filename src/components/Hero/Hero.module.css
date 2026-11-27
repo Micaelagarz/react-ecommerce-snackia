@@ -135,7 +135,6 @@
     }
 }
 
-/* --- Responsive: Tablet (<= 900px) --- */
 @media (max-width: 900px) {
   .heroContainer {
     flex-direction: column;
@@ -167,7 +166,6 @@
   }
 }
 
-/* --- Responsive: Móvil (<= 600px) --- */
 @media (max-width: 600px) {
   .heroContainer {
     padding-bottom: 6rem;
@@ -200,7 +198,6 @@
   }
 }
 
-/* --- Responsive: Móvil chico (<= 480px) --- */
 @media (max-width: 480px) {
   .heroButtons {
     flex-direction: column;

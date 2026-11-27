@@ -55,7 +55,6 @@ const CartView = () => {
         </div>
 
         <div className={styles.cartLayout}>
-          {/* Columna izquierda: detalle de productos */}
           <div className={styles.cartList}>
             {cart.map((item) => (
               <article key={item.id} className={styles.cartItem}>
@@ -96,7 +95,6 @@ const CartView = () => {
             ))}
           </div>
 
-          {/* Columna derecha: resumen y acciones */}
           <aside className={styles.cartActions}>
             <h3 className={styles.summaryTitle}>Order summary</h3>
 

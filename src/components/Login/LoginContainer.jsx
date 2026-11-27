@@ -21,7 +21,7 @@ const LoginContainer = () => {
   });
 
   const handleLogin = async (data) => {
-    setAuthError(""); // Limpia el error anterior al reintentar
+    setAuthError(""); 
 
     try {
       await login(data.email, data.password);

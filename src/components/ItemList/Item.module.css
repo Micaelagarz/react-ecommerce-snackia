@@ -87,7 +87,6 @@
   border-color: #dc2626;
 }
 
-/* --- Responsive: Tablet (<= 900px) --- */
 @media (max-width: 900px) {
   .itemContainer {
     padding: 1.2rem 2rem;
@@ -108,7 +107,6 @@
   }
 }
 
-/* --- Responsive: Móvil (<= 600px) --- */
 @media (max-width: 600px) {
   .itemContainer {
     padding: 1.2rem 1.6rem;

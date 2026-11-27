@@ -63,7 +63,6 @@ header {
   display: none;
 }
 
-/* --- Tablet (601px a 900px): todo en una sola fila fluida --- */
 @media (max-width: 900px) {
   header {
     padding-bottom: 1.2rem;
@@ -78,7 +77,6 @@ header {
     flex-shrink: 0;
   }
 
-  /* Se adapta al espacio libre entre el logo y los íconos sin tocarlos */
   .headerTop > :nth-child(2) {
     flex: 1;
     min-width: 0;
@@ -105,7 +103,6 @@ header {
   }
 }
 
-/* --- Móvil (<= 600px): baja el SearchBar ocupando todo el ancho --- */
 @media (max-width: 600px) {
   .headerTop {
     gap: 1.2rem;

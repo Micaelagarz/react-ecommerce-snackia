@@ -142,7 +142,6 @@
   display: none;
 }
 
-/* --- Responsive: Panel lateral en Tablet y Móvil --- */
 @media (max-width: 900px) {
   .CategoriesMenu {
     display: block;

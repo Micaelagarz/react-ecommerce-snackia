@@ -2,15 +2,13 @@ import { useState, useEffect } from "react";
 import { ProductForm } from "./ProductForm";
 import { collection, addDoc, updateDoc, doc } from 'firebase/firestore';
 import { db } from "../../firebase/config";
-import { useForm } from "react-hook-form"; // 1. Importamos el hook
+import { useForm } from "react-hook-form";
 
 const FormContainer = ({ onProductAdded, productToEdit }) => {
-    // 2. Extraemos las herramientas de React Hook Form
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
     const [imgFile, setImgFile] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    // 3. Poblamos los datos usando reset()
     useEffect(() => {
         if (productToEdit) {
             reset(productToEdit);
@@ -26,9 +24,7 @@ const FormContainer = ({ onProductAdded, productToEdit }) => {
         setImgFile(e.target.files[0]);
     }
 
-    // 4. Tu función ahora recibe la "data" ya procesada y validada
     const handleShipment = async (data) => {
-        // Validamos la imagen (esto se mantiene igual porque es un archivo suelto)
         if (!productToEdit && !imgFile) {
             alert("Please, select an image for the product.");
             return;
@@ -54,7 +50,6 @@ const FormContainer = ({ onProductAdded, productToEdit }) => {
                 finalImageUrl = dataImgbb.data.url;
             }
 
-            // 5. Armamos el producto usando 'data' en lugar de 'dataForm'
             const completeProduct = {
                 ...data,
                 title: data.title.trim(),
@@ -76,7 +71,7 @@ const FormContainer = ({ onProductAdded, productToEdit }) => {
 
             if (onProductAdded) onProductAdded();
 
-            reset(); // 6. Limpiamos el formulario con un solo método
+            reset();
             setImgFile(null);
 
         } catch (error) {
@@ -89,9 +84,9 @@ const FormContainer = ({ onProductAdded, productToEdit }) => {
 
     return (
         <ProductForm
-            register={register} // Pasamos register al componente presentacional
-            handleSubmit={handleSubmit(handleShipment)} // Envolvemos tu función
-            errors={errors} // Pasamos los errores si querés mostrarlos en la UI
+            register={register} 
+            handleSubmit={handleSubmit(handleShipment)}
+            errors={errors}
             handleImgChange={handleImgChange}
             loading={loading}
             isEditing={!!productToEdit}

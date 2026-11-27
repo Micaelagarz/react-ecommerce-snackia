@@ -22,7 +22,6 @@
   margin: 0;
 }
 
-/* --- Grilla de 2 columnas --- */
 .contactGrid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -30,7 +29,6 @@
   align-items: start;
 }
 
-/* --- Panel izquierdo de información --- */
 .infoCard {
   background-color: var(--white-color);
   border: 1px solid var(--line-color);
@@ -102,7 +100,6 @@
   margin: 0;
 }
 
-/* --- Panel derecho del formulario --- */
 .formContainer {
   background-color: var(--white-color);
   border: 1px solid var(--line-color);

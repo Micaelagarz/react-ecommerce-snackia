@@ -22,7 +22,6 @@
   margin: 0;
 }
 
-/* --- Tarjetas cuadradas / levemente rectangulares --- */
 .cardsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -116,7 +115,6 @@
   color: var(--grey-light-color);
 }
 
-/* --- Formulario debajo --- */
 .formContainer {
   max-width: 68rem;
   margin: 0 auto;

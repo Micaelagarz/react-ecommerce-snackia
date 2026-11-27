@@ -40,7 +40,6 @@ const AboutUs = () => {
         <p>Making everyday healthy eating simple, accessible, and delicious</p>
       </div>
 
-      {/* Bloque principal: Historia + Métricas */}
       <div className={styles.storyCard}>
         <div className={styles.storyContent}>
           <span className={styles.badge}>
@@ -79,7 +78,6 @@ const AboutUs = () => {
         </div>
       </div>
 
-      {/* Grilla de 3 pilares / valores */}
       <div className={styles.valuesGrid}>
         {VALUES.map((item) => (
           <article key={item.id} className={styles.valueCard}>
@@ -92,7 +90,6 @@ const AboutUs = () => {
         ))}
       </div>
 
-      {/* Llamado a la acción hacia el catálogo */}
       <div className={styles.ctaBanner}>
         <div className={styles.ctaText}>
           <h3>Ready to stock up on healthy favorites?</h3>

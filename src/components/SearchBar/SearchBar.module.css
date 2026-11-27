@@ -69,7 +69,6 @@
   flex-wrap: nowrap;
 }
 
-/* --- Desplegable de términos --- */
 .dropdown {
   position: absolute;
   top: calc(100% + 0.8rem);
@@ -139,7 +138,6 @@
   color: var(--main-text);
 }
 
-/* --- Responsive: Tablet y Móvil --- */
 @media (max-width: 900px) {
   .searchSection {
     width: 100%;

@@ -22,7 +22,6 @@ const SearchBar = () => {
   const searchRef = useRef(null);
   const isOffersPage = location.pathname.startsWith("/offers");
 
-  // 1. Trae los productos una sola vez para armar el diccionario de términos
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -40,12 +39,10 @@ const SearchBar = () => {
     fetchProducts();
   }, []);
 
-  // 2. Sincroniza el input si cambia ?search en la URL
   useEffect(() => {
     setQueryText(searchParams.get("search") || "");
   }, [searchParams]);
 
-  // 3. Cierra el desplegable al hacer clic fuera
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (searchRef.current && !searchRef.current.contains(e.target)) {
@@ -57,7 +54,6 @@ const SearchBar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // 4. Construye términos limpios y categorías desde Firestore
   const { allTerms, popularTerms } = useMemo(() => {
     const termsSet = new Set();
     const popularSet = new Set();
@@ -98,7 +94,6 @@ const SearchBar = () => {
 
   const normalizedQuery = queryText.trim().toLowerCase();
 
-  // 5. Filtra términos relacionados priorizando los que empiezan con lo escrito
   const relatedTerms = useMemo(() => {
     if (!normalizedQuery) return [];
 
@@ -116,7 +111,6 @@ const SearchBar = () => {
     return [...startsWith, ...includes].slice(0, 6);
   }, [allTerms, normalizedQuery]);
 
-  // Si estamos en /offers, filtra los productos en tiempo real mientras escribe
   const handleInputChange = (e) => {
     const value = e.target.value;
     setQueryText(value);
@@ -216,7 +210,6 @@ const SearchBar = () => {
           </button>
         )}
 
-        {/* Desplegable de Más buscados (input vacío) */}
         {showPopular && (
           <div className={styles.dropdown}>
             <p className={styles.dropdownHeader}>Popular searches</p>
@@ -237,7 +230,6 @@ const SearchBar = () => {
           </div>
         )}
 
-        {/* Desplegable de Términos relacionados (al escribir) */}
         {showRelated && (
           <div className={styles.dropdown}>
             {relatedTerms.length > 0 ? (

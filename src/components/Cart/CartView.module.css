@@ -39,7 +39,6 @@
   text-decoration: underline;
 }
 
-/* --- Layout principal: 2 columnas en monitor --- */
 .cartLayout {
   display: grid;
   grid-template-columns: 1fr 35rem;
@@ -128,7 +127,6 @@
   margin: 0;
 }
 
-/* --- Tarjeta de resumen y botones --- */
 .cartActions {
   position: sticky;
   top: 11rem;
@@ -222,7 +220,6 @@
   border-color: var(--red-color);
 }
 
-/* --- Estado de carrito vacío --- */
 .emptyCart {
   max-width: 48rem;
   margin: 5rem auto 7rem;
@@ -285,7 +282,6 @@
   color: var(--primary-color);
 }
 
-/* --- Responsive: Tablet (<= 900px) --- */
 @media (max-width: 900px) {
   .cartLayout {
     grid-template-columns: 1fr;
@@ -297,7 +293,6 @@
   }
 }
 
-/* --- Responsive: Móvil (<= 600px) --- */
 @media (max-width: 600px) {
   .cartContainer {
     padding: 2.4rem 0 4.5rem;

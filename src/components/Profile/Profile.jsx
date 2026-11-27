@@ -19,7 +19,6 @@ const Profile = () => {
 
   return (
     <div className={`${styles.profileLayout} container`}>
-      {/* Menú lateral izquierdo */}
       <aside className={styles.sidebar}>
         <h3 className={styles.sidebarTitle}>My Account</h3>
         <hr className={styles.divider} />
