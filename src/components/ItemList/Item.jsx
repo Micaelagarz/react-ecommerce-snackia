@@ -3,7 +3,7 @@ import StarRating from "../StarRating/StarRating";
 import FavoriteButton from "../FavoriteButton/FavoriteButton";
 import { Link } from "react-router-dom";
 
-export function Item({ product, onAddToCart }) {
+export function Item({ product, onAddToCart, onRemoveFavorite }) {
   return (
     <article className={style.itemContainer}>
       <Link
@@ -11,7 +11,23 @@ export function Item({ product, onAddToCart }) {
         className={style.linkDetail}
       >
         <div className={style.imgItemContainer}>
-          <FavoriteButton product={product} />
+          {onRemoveFavorite ? (
+            <button
+              type="button"
+              className={style.removeFavBtn}
+              aria-label={`Eliminar ${product.title} de favoritos`}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onRemoveFavorite(product.id);
+              }}
+            >
+              Eliminar
+            </button>
+          ) : (
+            <FavoriteButton product={product} />
+          )}
+
           <img
             className={style.imgItem}
             src={product.thumbnail}
@@ -34,6 +50,7 @@ export function Item({ product, onAddToCart }) {
           </div>
         </div>
       </Link>
+
       <button
         type="button"
         className="buttonContainer"

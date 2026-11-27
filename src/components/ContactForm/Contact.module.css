@@ -1,0 +1,241 @@
+.contactSection {
+  max-width: 110rem;
+  margin: 5rem auto;
+  padding: 0 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0 0 0.6rem 0;
+}
+
+.header p {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+/* --- Grilla de 2 columnas --- */
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2.8rem;
+  align-items: start;
+}
+
+/* --- Panel izquierdo de información --- */
+.infoCard {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.infoCard h3 {
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.infoSubtitle {
+  font-size: 1.45rem;
+  line-height: 1.55;
+  color: var(--grey-light-color);
+  margin: 0 0 0.8rem 0;
+}
+
+.infoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.iconBox {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: var(--border-radius-md);
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  color: var(--primary-color);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.infoLabel {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--grey-light-color);
+  margin-bottom: 0.2rem;
+}
+
+.infoValue {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--main-text);
+  margin: 0;
+}
+
+/* --- Panel derecho del formulario --- */
+.formContainer {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 3rem;
+}
+
+.formContainer h3 {
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0 0 2rem 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fieldGroup label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.fieldGroup input,
+.fieldGroup select,
+.fieldGroup textarea {
+  width: 100%;
+  padding: 1.1rem 1.4rem;
+  font-size: 1.45rem;
+  font-family: inherit;
+  color: var(--main-text);
+  background-color: var(--background-color);
+  border: 0.15rem solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fieldGroup textarea {
+  resize: vertical;
+}
+
+.fieldGroup input:focus,
+.fieldGroup select:focus,
+.fieldGroup textarea:focus {
+  background-color: var(--white-color);
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 3px rgba(64, 228, 209, 0.195);
+}
+
+.submitBtn {
+  align-self: flex-start;
+  padding: 1.1rem 2.4rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white-color);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: var(--focus-color);
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCard,
+  .formContainer {
+    padding: 2.2rem 1.8rem;
+  }
+
+  .submitBtn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.fieldGroup textarea {
+  resize: none;
+  overflow: hidden;
+  min-height: 8.5rem;
+  line-height: 1.5;
+}
+
+.wordCounter {
+  font-size: 1.2rem;
+  color: var(--grey-light-color);
+  text-align: right;
+}
+
+.wordCounterLimit {
+  color: #dc2626;
+  font-weight: 500;
+}

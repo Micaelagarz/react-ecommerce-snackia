@@ -33,13 +33,18 @@ const UserMenu = () => {
     <div
       className={styles.userMenuContainer}
       ref={menuRef}
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
+      onMouseEnter={() => {
+        if (window.innerWidth > 900) setIsOpen(true);
+      }}
+      onMouseLeave={() => {
+        if (window.innerWidth > 900) setIsOpen(false);
+      }}
     >
       <button
         type="button"
         className={styles.navIconUser}
         onClick={() => setIsOpen(!isOpen)}
+        aria-label="User account menu"
       >
         <FontAwesomeIcon icon={faUser} />
         <div className={styles.userLabelSlot}>
@@ -65,7 +70,6 @@ const UserMenu = () => {
                 <div className={styles.loader}></div>
               </div>
             ) : !user ? (
-              /* Guest view (not logged in) */
               <div className={styles.guestContent}>
                 <p className={styles.dropdownTitle}>Already have an account?</p>
                 <Link
@@ -88,7 +92,6 @@ const UserMenu = () => {
                 </p>
               </div>
             ) : (
-              /* Logged-in view (User or Admin) */
               <div className={styles.loggedContent}>
                 <p className={styles.userEmail} title={user.email}>
                   {user.email}

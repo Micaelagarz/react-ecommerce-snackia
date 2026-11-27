@@ -1,0 +1,318 @@
+.detailSection {
+  max-width: 110rem;
+  margin: 4rem auto 6rem auto;
+  padding: 0 2rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--grey-light-color);
+  text-decoration: none;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: var(--primary-color);
+}
+
+/* --- Tarjeta principal --- */
+.detailCard {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 3.6rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 4.2rem;
+  align-items: center;
+}
+
+/* --- Columna izquierda: Imagen --- */
+.imageWrapper {
+  position: relative;
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38rem;
+}
+
+.favWrapper {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 5;
+}
+
+.productImage {
+  width: 100%;
+  max-width: 32rem;
+  max-height: 34rem;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.imageWrapper:hover .productImage {
+  transform: scale(1.03);
+}
+
+/* --- Columna derecha: Detalles --- */
+.infoWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.categoryBadge {
+  align-self: flex-start;
+  padding: 0.45rem 1.2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+}
+
+.price {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0.4rem 0 0 0;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--line-color);
+  margin: 0.6rem 0;
+}
+
+.description {
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+/* --- Stock --- */
+.stockRow {
+  margin-top: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.inStock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #16a34a;
+}
+
+.outOfStock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #dc2626;
+}
+
+/* --- Controles de compra --- */
+.purchaseActions {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.quantitySelector {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  height: 4.6rem;
+}
+
+.quantitySelector button {
+  width: 4.2rem;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--main-text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.quantitySelector button:hover:not(:disabled) {
+  background-color: var(--line-color);
+  color: var(--primary-color);
+}
+
+.quantitySelector button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quantitySelector span {
+  min-width: 4rem;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.addToCartBtn {
+  flex: 1;
+  max-width: 26rem;
+  height: 4.6rem;
+  padding: 0 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--white-color);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.addToCartBtn:hover:not(:disabled) {
+  background-color: var(--focus-color);
+}
+
+.addToCartBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.addToCartBtn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* --- Estados de carga y error --- */
+.stateCard {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.stateCard h2 {
+  font-size: 2.2rem;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.stateCard p {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+.backBtn {
+  margin-top: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2.2rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--white-color);
+  background-color: var(--primary-color);
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.backBtn:hover {
+  background-color: var(--focus-color);
+}
+
+.spinner {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 3px solid var(--line-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 850px) {
+  .detailCard {
+    grid-template-columns: 1fr;
+    padding: 2.6rem 2rem;
+    gap: 2.6rem;
+  }
+
+  .imageWrapper {
+    min-height: 28rem;
+    padding: 2rem;
+  }
+
+  .productImage {
+    max-height: 25rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .title {
+    font-size: 2.3rem;
+  }
+
+  .purchaseActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quantitySelector {
+    justify-content: space-between;
+  }
+
+  .addToCartBtn {
+    max-width: 100%;
+  }
+}

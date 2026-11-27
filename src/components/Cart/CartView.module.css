@@ -1,0 +1,346 @@
+.cartContainer {
+  padding: 3.2rem 0 6rem;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.6rem;
+  margin-bottom: 2.8rem;
+}
+
+.pageHeader h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0.4rem 0 0;
+}
+
+.continueLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.continueLink:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* --- Layout principal: 2 columnas en monitor --- */
+.cartLayout {
+  display: grid;
+  grid-template-columns: 1fr 35rem;
+  gap: 2.8rem;
+  align-items: start;
+}
+
+.cartList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background-color: var(--white-color);
+  padding: 1.8rem 2.2rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+}
+
+.itemImageLink {
+  width: 8rem;
+  height: 8rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.6rem;
+}
+
+.itemImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.itemDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemTitle {
+  display: inline-block;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--main-text);
+  text-decoration: none;
+  margin-bottom: 0.6rem;
+  transition: color 0.2s ease;
+}
+
+.itemTitle:hover {
+  color: var(--primary-color);
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  color: var(--grey-light-color);
+}
+
+.itemSubtotal {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.subtotalLabel {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--grey-light-color);
+  margin-bottom: 0.2rem;
+}
+
+.subtotalAmount {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+/* --- Tarjeta de resumen y botones --- */
+.cartActions {
+  position: sticky;
+  top: 11rem;
+  background-color: var(--white-color);
+  padding: 2.4rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.summaryTitle {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0 0 0.4rem;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+}
+
+.divider {
+  width: 100%;
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--line-color);
+  margin: 0.4rem 0;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin-bottom: 0.6rem;
+}
+
+.totalAmount {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.checkoutBtn,
+.clearBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--border-radius-xl);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.checkoutBtn {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  border: 0.2rem solid var(--primary-color);
+}
+
+.checkoutBtn:hover {
+  background-color: var(--yellow-color);
+  border-color: var(--yellow-color);
+  color: var(--primary-color);
+}
+
+.clearBtn {
+  background-color: transparent;
+  color: var(--red-color);
+  border: 0.15rem solid var(--line-color);
+}
+
+.clearBtn:hover {
+  background-color: var(--select-color);
+  border-color: var(--red-color);
+}
+
+/* --- Estado de carrito vacío --- */
+.emptyCart {
+  max-width: 48rem;
+  margin: 5rem auto 7rem;
+  padding: 4rem 2.8rem;
+  background-color: var(--white-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.emptyIcon {
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+}
+
+.emptyCart h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.emptyCart p {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0 0 1rem;
+  line-height: 1.4;
+}
+
+.returnBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2.4rem;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  border-radius: var(--border-radius-xl);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.returnBtn:hover {
+  background-color: var(--yellow-color);
+  color: var(--primary-color);
+}
+
+/* --- Responsive: Tablet (<= 900px) --- */
+@media (max-width: 900px) {
+  .cartLayout {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .cartActions {
+    position: static;
+  }
+}
+
+/* --- Responsive: Móvil (<= 600px) --- */
+@media (max-width: 600px) {
+  .cartContainer {
+    padding: 2.4rem 0 4.5rem;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .pageHeader h2 {
+    font-size: 2.3rem;
+  }
+
+  .cartItem {
+    flex-wrap: wrap;
+    padding: 1.5rem 1.6rem;
+    gap: 1.4rem;
+  }
+
+  .itemImageLink {
+    width: 6.8rem;
+    height: 6.8rem;
+  }
+
+  .itemSubtotal {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line-color);
+    text-align: left;
+  }
+
+  .subtotalLabel {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .cartActions {
+    padding: 2rem 1.8rem;
+  }
+}

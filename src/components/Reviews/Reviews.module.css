@@ -1,0 +1,274 @@
+.reviewsSection {
+  max-width: 110rem;
+  margin: 5rem auto;
+  padding: 0 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0 0 0.6rem 0;
+}
+
+.header p {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+/* --- Tarjetas cuadradas / levemente rectangulares --- */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  margin-bottom: 4.5rem;
+}
+
+.reviewCard {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 2.4rem;
+  min-height: 23rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  cursor: default;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.reviewCard:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+  z-index: 2;
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.starsRow {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 1.6rem;
+}
+
+.starFilled {
+  color: var(--yellow-color, #f59e0b);
+}
+
+.starEmpty {
+  color: #d1d5db;
+}
+
+.comment {
+  font-size: 1.5rem;
+  line-height: 1.55;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line-color);
+}
+
+.avatar {
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.author {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.date {
+  font-size: 1.25rem;
+  color: var(--grey-light-color);
+}
+
+/* --- Formulario debajo --- */
+.formContainer {
+  max-width: 68rem;
+  margin: 0 auto;
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 3rem;
+}
+
+.formContainer h3 {
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0 0 2rem 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fieldGroup label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--main-text);
+}
+
+.fieldGroup input,
+.fieldGroup textarea {
+  width: 100%;
+  padding: 1.1rem 1.4rem;
+  font-size: 1.45rem;
+  font-family: inherit;
+  line-height: 1.5;
+  color: var(--main-text);
+  background-color: var(--background-color);
+  border: 0.15rem solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fieldGroup textarea {
+  resize: none;
+  overflow: hidden;
+  min-height: 6.8rem;
+}
+
+.fieldGroup input:focus,
+.fieldGroup textarea:focus {
+  background-color: var(--white-color);
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 3px rgba(64, 228, 209, 0.195);
+}
+
+.wordCounter {
+  font-size: 1.2rem;
+  color: var(--grey-light-color);
+  text-align: right;
+}
+
+.wordCounterLimit {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.starSelector {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.8rem 0;
+}
+
+.starBtn {
+  background: transparent;
+  border: none;
+  padding: 0.2rem;
+  font-size: 2.1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.starBtn:hover {
+  transform: scale(1.15);
+}
+
+.submitBtn {
+  align-self: flex-start;
+  padding: 1.1rem 2.4rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white-color);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: var(--focus-color);
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .formContainer {
+    padding: 2.2rem 1.8rem;
+  }
+
+  .submitBtn {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -5,14 +5,16 @@ import PageHeader from "../PageHeader/PageHeader";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import styles from "./ItemListContainer.module.css";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 
 const ItemListContainer = () => {
   const { categoryId } = useParams();
+  const [searchParams] = useSearchParams();
+
   // 1. Status for storing the products and another to indicate if it is loading.
   const [products, setProducts] = useState([]);
 
-  // 2. if the products are loading, the loading state is set to true, and a loading mesagge or spinner is displayed.
+  // 2. if the products are loading, the loading state is set to true, and a loading message or spinner is displayed.
   // 3. Once loading is finished, the loading state is set to false, and the products are displayed.
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -49,8 +51,19 @@ const ItemListContainer = () => {
         setLoading(false);
       });
   }, [categoryId]);
-  console.log("Datos de Firebase:", products);
-  //5. While the fetch does its job, we display something temporary.
+
+  // 5. Filter products in real time based on the "search" query param
+  const searchQuery = (searchParams.get("search") || "").toLowerCase().trim();
+
+  const filteredProducts = searchQuery
+    ? products.filter((product) => {
+        const matchTitle = product.title?.toLowerCase().includes(searchQuery);
+        const matchCategory = product.category?.toLowerCase().includes(searchQuery);
+        return matchTitle || matchCategory;
+      })
+    : products;
+
+  // 6. While the fetch does its job, we display something temporary.
   if (loading) {
     return (
       <div className={styles.loadingProductsContainer}>
@@ -64,15 +77,22 @@ const ItemListContainer = () => {
     return <p>Error: {error}</p>;
   }
 
-  //6. Once we have the data, we map it out and delegate to the exhibitor.
+  // 7. Once we have the data, we map it out and delegate to the organizer.
   return (
     <div>
       <Container>
         <PageHeader title="Offers" />
       </Container>
 
-      {/* 7. It passes the entire array to the organizer. */}
-      <ItemList products={products} />
+      {filteredProducts.length === 0 ? (
+        <Container>
+          <p className={styles.emptySearch}>
+            No products found matching &quot;{searchQuery}&quot;.
+          </p>
+        </Container>
+      ) : (
+        <ItemList products={filteredProducts} />
+      )}
     </div>
   );
 };

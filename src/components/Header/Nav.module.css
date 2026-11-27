@@ -1,58 +1,98 @@
 .headerBottom {
-    display: flex;
-    padding: 1rem 0;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  padding: 1rem 0;
+  align-items: center;
+  justify-content: center;
 }
 
 .navHeader {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .itemNav {
-    display: inline-block;
-    vertical-align: middle;
-    padding: 0.5rem 1.8rem;
-    font-size: 1.5rem;
-    color: var(--white-color);
-    white-space: nowrap;
-    text-decoration: none;
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0.5rem 1.8rem;
+  font-size: 1.5rem;
+  color: var(--white-color);
+  white-space: nowrap;
+  text-decoration: none;
 
-    position: relative;
-    overflow: hidden;
-    transform: perspective(1px) translateZ(0);
-    transition: color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(1px) translateZ(0);
+  transition: color 0.3s ease;
 }
 
 .itemNav span {
-    display: inline-block; /* Necesario para que funcione transform en un span */
-    transition: transform 0.3s ease;
+  display: inline-block;
+  transition: transform 0.3s ease;
 }
 
 .itemNav:hover span {
-    transform: scale(1.15);
+  transform: scale(1.15);
 }
 
 .itemNav::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: 51%;
-    right: 51%;
-    bottom: 0;
-    background: var(--yellow-color);
-    height: 4px;
-    transition: left 0.3s ease-out, right 0.3s ease-out;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 51%;
+  right: 51%;
+  bottom: 0;
+  background: var(--yellow-color);
+  height: 4px;
+  transition: left 0.3s ease-out, right 0.3s ease-out;
 }
 
 .itemNav:hover::before,
 .itemNav.active::before {
-    left: 0;
-    right: 0;
+  left: 0;
+  right: 0;
+}
+
+/* --- Responsive: Menú desplegable en Tablet y Móvil --- */
+@media (max-width: 900px) {
+  .headerBottom {
+    display: none;
+    width: 100%;
+    padding: 1.2rem 0 0.4rem 0;
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .headerBottom.open {
+    display: flex;
+  }
+
+  .navHeader {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  .navHeader li {
+    width: 100%;
+    text-align: center;
+  }
+
+ .itemNav {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.4rem;
+  }
+
+  .itemNav::before {
+    display: none;
+  }
+
+  .itemNav:hover span {
+    transform: none;
+  }
 }

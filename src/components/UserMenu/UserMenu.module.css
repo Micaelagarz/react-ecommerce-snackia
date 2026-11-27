@@ -1,129 +1,129 @@
 .userMenuContainer {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
 
 .userMenuContainer::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    height: 1.5rem;
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 1.5rem;
 }
 
 .navIconUser {
-   cursor: pointer;
-    padding: 1rem 0;
-    font-size: 1.8rem;
-    color: var(--white-color);
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: nowrap;
-    gap: 0.6rem;
-    min-width: 14.5rem;
-    background: transparent;
-    border: none;   
+  cursor: pointer;
+  padding: 1rem 0;
+  font-size: 1.8rem;
+  color: var(--white-color);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  min-width: 14.5rem;
+  background: transparent;
+  border: none;
 }
 
 .userLabelSlot {
-    height: 2.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .userText {
-    font-size: 1.5rem;
-    line-height: 2.2rem;
-    margin: 0;
-    white-space: nowrap;
+  font-size: 1.5rem;
+  line-height: 2.2rem;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .iconAngle {
-    font-size: 1.4rem;
-    transition: transform 0.3s ease;
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
 }
 
 .rotate {
-    transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 .dropdownWrapper {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 50%;
-    padding: 0 2rem 2.5rem 2rem;
-    pointer-events: none;
-    z-index: 1000;
-    transform: translateX(-50%);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0 2rem 2.5rem 2rem;
+  pointer-events: none;
+  z-index: 1000;
+  transform: translateX(-50%);
 }
 
 .dropdownWrapper.open {
-    pointer-events: auto;
+  pointer-events: auto;
 }
 
 .dropdownWrapper::before {
-    content: '';
-    position: absolute;
-    top: -0.4rem;
-    right: 7.5rem;
-    width: 0.8rem;
-    height: 0.8rem;
-    background-color: var(--white-color);
-    transform: translateX(-50%) rotate(45deg) scale(0);
-    transition: transform 0.2s ease-in-out;
-    z-index: 2;
+  content: '';
+  position: absolute;
+  top: -0.4rem;
+  right: 7.5rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: var(--white-color);
+  transform: translateX(-50%) rotate(45deg) scale(0);
+  transition: transform 0.2s ease-in-out;
+  z-index: 2;
 }
 
 .dropdownWrapper.open::before {
-    transform: translateX(-50%) rotate(45deg) scale(1);
-    transition-delay: 0.05s;
+  transform: translateX(-50%) rotate(45deg) scale(1);
+  transition-delay: 0.05s;
 }
 
 .dropDownClip {
-    overflow: hidden;
-    padding: 0 2rem 2.5rem 2rem;
-    margin: 0 -2rem;
+  overflow: hidden;
+  padding: 0 2rem 2.5rem 2rem;
+  margin: 0 -2rem;
 }
 
 .dropdown {
-    position: relative;
-    width: 25rem;
-    background-color: var(--white-color);
-    color: var(--main-text);
-    border-radius: 0.8rem;
-    padding: 1.6rem;
-    transform: translateY(-105%);
-    transition: transform 0.3s ease-in-out;
-    box-shadow: var( --box-shadow-card);
+  position: relative;
+  width: 25rem;
+  background-color: var(--white-color);
+  color: var(--main-text);
+  border-radius: 0.8rem;
+  padding: 1.6rem;
+  transform: translateY(-105%);
+  transition: transform 0.3s ease-in-out;
+  box-shadow: var(--box-shadow-card);
 }
 
 .dropdown.open {
-    transform: translateY(0);
-    pointer-events: auto;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .guestContent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
 }
 
 .dropdownTitle {
-    text-align: center;
-    font-size: 1.5rem;
+  text-align: center;
+  font-size: 1.5rem;
 }
 
 .loginButton,
 .registerButton {
-    font-size: 1.5rem;
-      color: var(--primary-color);
+  font-size: 1.5rem;
+  color: var(--primary-color);
   font-weight: 600;
   text-decoration: none;
   transition: opacity 0.2s ease;
@@ -131,56 +131,52 @@
 
 .loginButton:hover,
 .registerButton:hover {
-     text-decoration: underline;
+  text-decoration: underline;
   opacity: 0.85;
 }
 
-
 .dividerGuest {
-    width: 100%;
-    height: 0;
-    border: none;
-    border-top: 1px solid var(--line-color);
-    margin-top: 1.2rem;
+  width: 100%;
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--line-color);
+  margin-top: 1.2rem;
 }
 
 .divider {
-    width: 100%;
-    height: 0;
-    border: none;
-    border-top: 1px solid var(--line-color);
-    margin: 1.2rem 0;
+  width: 100%;
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--line-color);
+  margin: 1.2rem 0;
 }
-
 
 .registerText {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
 }
 
-
-
 .loggedContent {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 
 .userEmail {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--main-text);
-    white-space: nowrap;
-    overflow: hidden;
-    padding: 1rem 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--main-text);
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 1rem 0 0 1rem;
 }
 
 .dropdownItem {
-display: block;
+  display: block;
   color: var(--main-text);
   border-radius: var(--border-radius-xl);
   padding-top: 1.5rem;
@@ -190,75 +186,94 @@ display: block;
 }
 
 .dropdownItem:hover {
-    color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 .logoutBtn {
-    font-size: 1.5rem;
-    background: transparent;
-    padding: 0.5rem;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--red-color);
-    font-weight: 600;
-    transition: all 0.3s ease;
+  font-size: 1.5rem;
+  background: transparent;
+  padding: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--red-color);
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .logoutBtn:hover {
-    background-color: var(--select-color);
-    border-radius: var(--border-radius-xl);
+  background-color: var(--select-color);
+  border-radius: var(--border-radius-xl);
 }
 
 .loaderContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 11rem;
-    width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11rem;
+  width: 100%;
 }
 
 .loader {
-    width: 4rem;
-    padding: 0.6rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--yellow-color);
-    --_m:
-        conic-gradient(#0000 10%, #000),
-        linear-gradient(#000 0 0) content-box;
-    -webkit-mask: var(--_m);
-    mask: var(--_m);
-    -webkit-mask-composite: source-out;
-    mask-composite: subtract;
-    animation: l3 1s infinite linear;
+  width: 4rem;
+  padding: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow-color);
+  --_m:
+    conic-gradient(#0000 10%, #000),
+    linear-gradient(#000 0 0) content-box;
+  -webkit-mask: var(--_m);
+  mask: var(--_m);
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+  animation: l3 1s infinite linear;
 }
 
 .miniLoader {
-    width: 1.6rem;
-    margin-right:0.4rem ;
-    padding: 0.3rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--white-color);
-    --_m:
-        conic-gradient(#0000 10%, #000),
-        linear-gradient(#000 0 0) content-box;
-    -webkit-mask: var(--_m);
-    mask: var(--_m);
-    -webkit-mask-composite: source-out;
-    mask-composite: subtract;
-    animation: l3 1s infinite linear;
+  width: 1.6rem;
+  margin-right: 0.4rem;
+  padding: 0.3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--white-color);
+  --_m:
+    conic-gradient(#0000 10%, #000),
+    linear-gradient(#000 0 0) content-box;
+  -webkit-mask: var(--_m);
+  mask: var(--_m);
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+  animation: l3 1s infinite linear;
 }
 
 @keyframes l3 {
-    to {
-        transform: rotate(1turn);
-    }
+  to {
+    transform: rotate(1turn);
+  }
 }
 
-.userText {
-    font-size: 1.5rem;
-    white-space: nowrap;
-}
+/* --- Responsive: Solo ícono de usuario en Tablet y Móvil --- */
+@media (max-width: 900px) {
+  .navIconUser {
+    min-width: auto;
+    padding: 0.6rem;
+    font-size: 2rem;
+  }
 
+  .userLabelSlot,
+  .iconAngle {
+    display: none;
+  }
+
+  /* Evita que el menú desplegable se corte contra el borde derecho en pantallas chicas */
+  .dropdownWrapper {
+    left: auto;
+    right: -6rem;
+    transform: none;
+  }
+
+  .dropdownWrapper::before {
+    display: none;
+  }
+}

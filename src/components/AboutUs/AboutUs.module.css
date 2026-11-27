@@ -1,0 +1,236 @@
+.aboutSection {
+  max-width: 110rem;
+  margin: 5rem auto;
+  padding: 0 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.2rem;
+}
+
+.header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0 0 0.6rem 0;
+}
+
+.header p {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+/* --- Tarjeta principal de historia y métricas --- */
+.storyCard {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 3.6rem;
+  margin-bottom: 3.2rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3.6rem;
+  align-items: center;
+}
+
+.storyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+}
+
+.storyContent h3 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.storyContent p {
+  font-size: 1.5rem;
+  line-height: 1.65;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+/* --- Cuadrícula de métricas --- */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+}
+
+.statBox {
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  padding: 2rem 1.6rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.statNumber {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.statLabel {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+/* --- Tarjetas de valores --- */
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  margin-bottom: 3.2rem;
+}
+
+.valueCard {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 2.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-0.4rem);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-color);
+}
+
+.iconBox {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: var(--border-radius-md);
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.valueCard h3 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.valueCard p {
+  font-size: 1.45rem;
+  line-height: 1.6;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+/* --- Banner inferior --- */
+.ctaBanner {
+  background-color: var(--white-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 2.8rem 3.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ctaText h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0 0 0.4rem 0;
+}
+
+.ctaText p {
+  font-size: 1.45rem;
+  color: var(--grey-light-color);
+  margin: 0;
+}
+
+.ctaBtn {
+  display: inline-block;
+  padding: 1.2rem 2.4rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white-color);
+  background-color: var(--primary-color);
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.ctaBtn:hover {
+  background-color: var(--focus-color);
+}
+
+.ctaBtn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 900px) {
+  .storyCard {
+    grid-template-columns: 1fr;
+    padding: 2.8rem 2.2rem;
+  }
+
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaBanner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 2.4rem 2rem;
+  }
+
+  .ctaBtn {
+    text-align: center;
+  }
+}

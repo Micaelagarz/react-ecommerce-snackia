@@ -1,5 +1,27 @@
 .catalogGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+/* Monitor chico / Tablet horizontal: 3 tarjetas por fila */
+@media (max-width: 1200px) {
+  .catalogGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet vertical: 2 tarjetas por fila */
+@media (max-width: 860px) {
+  .catalogGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Celular: 1 tarjeta por fila */
+@media (max-width: 560px) {
+  .catalogGrid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
 }

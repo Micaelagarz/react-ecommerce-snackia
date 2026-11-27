@@ -89,11 +89,10 @@
 .category {
   display: block;
   color: var(--main-text);
-  padding:0.6rem 1rem;
+  padding: 0.6rem 1rem;
   font-size: 1.5rem;
   text-decoration: none;
-  margin-bottom:1rem;
-  /* Base exacta de hvr-underline-from-left */
+  margin-bottom: 1rem;
   position: relative;
   overflow: hidden;
   transform: perspective(1px) translateZ(0);
@@ -104,8 +103,8 @@
   content: "";
   position: absolute;
   z-index: -1;
-  left: 1rem; /* Arranca donde empieza la primera letra */
-  right: calc(100% - 1rem); /* Empieza cerrada en ese mismo punto */
+  left: 1rem;
+  right: calc(100% - 1rem);
   bottom: 0;
   background: var(--yellow-color);
   height: 4px;
@@ -123,15 +122,127 @@
 .category:hover {
   color: var(--primary-color);
 }
+
 .category:hover::before {
-transform: scaleX(1);
+  transform: scaleX(1);
 }
+
 .category:hover::before,
 .category:focus::before,
 .category:active::before {
-  right: 1rem; /* Se desliza hasta el margen derecho */
+  right: 1rem;
 }
 
 .category:hover span {
   transform: scale(1.1);
+}
+
+.backdrop,
+.mobileDrawerHeader {
+  display: none;
+}
+
+/* --- Responsive: Panel lateral en Tablet y Móvil --- */
+@media (max-width: 900px) {
+  .CategoriesMenu {
+    display: block;
+    width: 100%;
+  }
+
+  .CategoriesMenu::after {
+    display: none;
+  }
+
+  .trigger {
+    justify-content: center;
+    padding: 1rem 1.4rem;
+  }
+
+  .iconAngle {
+    display: none;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+  }
+
+  .dropDownWrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 28rem;
+    max-width: 82vw;
+    padding: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .dropDownWrapper.open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .dropDownWrapper::before {
+    display: none;
+  }
+
+  .dropDownClip {
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+  }
+
+  .dropDownList {
+    min-width: 100%;
+    min-height: 100%;
+    border-radius: 0;
+    padding: 2rem;
+    transform: none;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .mobileDrawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--line-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .mobileDrawerHeader button {
+    font-size: 2rem;
+    color: var(--main-text);
+    padding: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .category {
+    text-align: left;
+  }
+
+  .category::before {
+    display: none;
+  }
+
+  .category:hover {
+    color: var(--main-text);
+  }
+
+  .category:hover span {
+    transform: none;
+  }
 }
