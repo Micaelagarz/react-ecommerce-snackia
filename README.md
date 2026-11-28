@@ -6,18 +6,6 @@
 
 ---
 
-## 📸 Capturas de pantalla
-
-| Inicio y Destacados | Catálogo de Productos |
-| :---: | :---: |
-| ![Inicio](./screenshots/home.png) | ![Catálogo](./screenshots/catalog.png) |
-
-| Reseñas de Clientes | Panel de Administración |
-| :---: | :---: |
-| ![Reseñas](./screenshots/reviews.png) | ![Administración](./screenshots/management.png) |
-
----
-
 ## ✨ Características principales
 
 ### 🛍️ Tienda y experiencia de compra
