@@ -1,0 +1,159 @@
+.highlightsSection {
+  padding: 5.5rem 0 6.5rem;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0 0 2.2rem;
+}
+
+.tabsContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-bottom: 3.6rem;
+}
+
+.sectionTitle,
+.tabsContainer {
+  opacity: 0;
+  transform: translateY(2rem);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible .sectionTitle,
+.visible .tabsContainer {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tabButton {
+  padding: 0.7rem 2.4rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--main-text);
+  background-color: var(--white-color);
+  border: 0.15rem solid transparent;
+  border-radius: var(--border-radius-xl);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.tabButton:hover:not(.tabActive) {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.tabActive {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+
+.cardsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2.2rem;
+}
+
+.cardsGrid > * {
+  flex: 0 1 calc((100% - 6.6rem) / 4);
+  min-width: 0;
+  height: auto;
+  opacity: 0;
+  transform: translateY(2.5rem);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible .cardsGrid > * {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.visible .cardsGrid > *:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.visible .cardsGrid > *:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.visible .cardsGrid > *:nth-child(3) {
+  transition-delay: 0.25s;
+}
+
+.visible .cardsGrid > *:nth-child(4) {
+  transition-delay: 0.35s;
+}
+
+.emptyMessage {
+  text-align: center;
+  font-size: 1.55rem;
+  color: var(--grey-light-color);
+  padding: 3rem 0;
+}
+
+.skeletonCard {
+  height: 36rem;
+  border-radius: var(--border-radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--white-color) 25%,
+    var(--background-color) 50%,
+    var(--white-color) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .cardsGrid > * {
+    flex: 0 1 calc((100% - 2.2rem) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .highlightsSection {
+    padding: 4rem 0 5rem;
+  }
+
+  .sectionTitle {
+    font-size: 2.9rem;
+  }
+
+  .cardsGrid {
+    gap: 1.6rem;
+  }
+
+  .cardsGrid > * {
+    flex: 1 1 100%;
+  }
+}

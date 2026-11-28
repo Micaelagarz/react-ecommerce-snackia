@@ -1,0 +1,444 @@
+.managementContainer {
+  padding: 3.2rem 0 6rem;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.6rem;
+  margin-bottom: 2.8rem;
+}
+
+.pageHeader h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  margin: 0.4rem 0 0;
+}
+
+.countBadge {
+  padding: 0.6rem 1.4rem;
+  background-color: var(--white-color);
+  color: var(--primary-color);
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--box-shadow-card);
+  white-space: nowrap;
+}
+
+.managementLayout {
+  display: grid;
+  grid-template-columns: minmax(34rem, 42rem) 1fr;
+  gap: 2.8rem;
+  align-items: start;
+}
+
+.formCard {
+  position: sticky;
+  top: 11rem;
+  background-color: var(--white-color);
+  padding: 2.4rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.cardHeader h3 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.cancelHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--grey-light-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--border-radius-xl);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cancelHeaderBtn:hover {
+  color: var(--main-text);
+  border-color: var(--main-text);
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.listHeader h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.productList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.productItem {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  background-color: var(--white-color);
+  padding: 1.6rem 2rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  border: 0.2rem solid transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.editingItem {
+  border-color: var(--yellow-color);
+  background-color: #fffdf5;
+}
+
+.thumbnailWrapper {
+  width: 6.4rem;
+  height: 6.4rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-md);
+  padding: 0.5rem;
+}
+
+.thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.productInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.productTitle {
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--main-text);
+  margin: 0 0 0.5rem;
+  word-break: break-word;
+}
+
+.productMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  font-size: 1.4rem;
+  color: var(--grey-light-color);
+}
+
+.productPrice {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 1.55rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.editBtn,
+.removeBtn,
+.cancelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--border-radius-xl);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.editBtn {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  border: 0.15rem solid var(--primary-color);
+}
+
+.editBtn:hover {
+  background-color: var(--yellow-color);
+  border-color: var(--yellow-color);
+  color: var(--primary-color);
+}
+
+.cancelBtn {
+  background-color: var(--yellow-color);
+  color: var(--primary-color);
+  border: 0.15rem solid var(--yellow-color);
+}
+
+.cancelBtn:hover {
+  opacity: 0.88;
+}
+
+.removeBtn {
+  background-color: transparent;
+  color: var(--red-color);
+  border: 0.15rem solid var(--line-color);
+}
+
+.removeBtn:hover {
+  background-color: var(--select-color);
+  border-color: var(--red-color);
+}
+
+.emptyState {
+  background-color: var(--white-color);
+  padding: 4rem 2rem;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  text-align: center;
+  color: var(--grey-light-color);
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  color: var(--primary-color);
+}
+
+@media (max-width: 960px) {
+  .managementLayout {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .formCard {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .managementContainer {
+    padding: 2.4rem 0 4.5rem;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .pageHeader h2 {
+    font-size: 2.3rem;
+  }
+
+  .formCard {
+    padding: 2rem 1.6rem;
+  }
+
+  .productItem {
+    flex-wrap: wrap;
+    padding: 1.5rem 1.6rem;
+    gap: 1.4rem;
+  }
+
+  .thumbnailWrapper {
+    width: 5.6rem;
+    height: 5.6rem;
+  }
+
+  .actions {
+    width: 100%;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line-color);
+  }
+
+  .editBtn,
+  .removeBtn,
+  .cancelBtn {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+  }
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 42rem;
+  background-color: var(--white-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-card);
+  padding: 2.8rem 2.4rem 2.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modalIconWrapper {
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background-color: var(--select-color);
+  color: var(--red-color);
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+}
+
+.modalTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--main-text);
+  margin: 0;
+}
+
+.modalText {
+  font-size: 1.5rem;
+  color: var(--grey-light-color);
+  line-height: 1.45;
+  margin: 0 0 0.8rem;
+}
+
+.modalText strong {
+  color: var(--main-text);
+  font-weight: 600;
+}
+
+.modalActions {
+  display: flex;
+  gap: 1.2rem;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+.modalCancelBtn,
+.modalConfirmBtn {
+  flex: 1;
+  padding: 1rem 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--border-radius-xl);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.modalCancelBtn {
+  background-color: var(--background-color);
+  color: var(--main-text);
+  border: 0.15rem solid var(--line-color);
+}
+
+.modalCancelBtn:hover:not(:disabled) {
+  background-color: var(--white-color);
+  border-color: var(--main-text);
+}
+
+.modalConfirmBtn {
+  background-color: var(--red-color);
+  color: var(--white-color);
+  border: 0.15rem solid var(--red-color);
+}
+
+.modalConfirmBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.modalCancelBtn:disabled,
+.modalConfirmBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .modalActions {
+    flex-direction: column-reverse;
+  }
+}

@@ -40,13 +40,14 @@
 }
 
 .infoContainer {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 1rem;
-    margin-bottom: 1rem;
+   display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 2.4rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .infoContainer p {

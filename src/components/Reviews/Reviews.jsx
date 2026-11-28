@@ -9,8 +9,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar } from "@fortawesome/free-solid-svg-icons";
+import { StarIcon } from "../StarRating/StarRating";
 import styles from "./Reviews.module.css";
 
 const MAX_REVIEW_CHARS = 280;
@@ -152,9 +151,8 @@ const Reviews = () => {
                 aria-label={`${review.rating} out of 5 stars`}
               >
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <FontAwesomeIcon
+                  <StarIcon
                     key={star}
-                    icon={faStar}
                     className={
                       star <= review.rating
                         ? styles.starFilled
@@ -197,7 +195,10 @@ const Reviews = () => {
 
             <div className={styles.fieldGroup}>
               <label>Rating</label>
-              <div className={styles.starSelector}>
+              <div
+                className={styles.starSelector}
+                onMouseLeave={() => setHoverRating(0)}
+              >
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     key={star}
@@ -205,11 +206,9 @@ const Reviews = () => {
                     className={styles.starBtn}
                     onClick={() => setRating(star)}
                     onMouseEnter={() => setHoverRating(star)}
-                    onMouseLeave={() => setHoverRating(0)}
                     aria-label={`Rate ${star} stars`}
                   >
-                    <FontAwesomeIcon
-                      icon={faStar}
+                    <StarIcon
                       className={
                         star <= (hoverRating || rating)
                           ? styles.starFilled

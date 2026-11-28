@@ -1,14 +1,32 @@
 .starsContainer {
-    margin-bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.star {
-    font-size: 2rem;
-    color: var(--yellow-color);
+.starsRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 1.65rem;
+}
+
+.starSvg {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
+}
+
+.starFilled {
+  color: var(--yellow-color);
+}
+
+.starEmpty {
+  color: var(--line-color, #d1d5db);
 }
 
 .countText {
-    font-size: 1.2rem;
-    color: gray;
-    margin-left: 1rem;
+  font-size: 1.25rem;
+  color: var(--grey-light-color, gray);
 }
