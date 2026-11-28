@@ -66,8 +66,16 @@ src/
 ├── context/              # Contextos globales (CartContext, FavoritesContext y Auth)
 ├── firebase/             # Configuración e inicialización de Firebase
 └── App.jsx               # Definición de rutas y configuración global de notificaciones
+
 ```
 
+## 🔐 Acceso al Panel de Administración (`/management`)
+
+Para probar las funcionalidades de gestión de catálogo (crear, editar y eliminar productos), iniciá sesión con las siguientes credenciales de prueba:
+
+- **Email:** `admin@gmail.com `
+- **Contraseña:** `admin1234`
+  
 ---
 
 ## 🚀 Instalación y ejecución local
