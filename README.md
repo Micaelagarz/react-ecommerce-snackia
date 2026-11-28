@@ -2,7 +2,7 @@
 
 **Snackia** es una aplicación web de comercio electrónico desarrollada con React y Firebase, orientada a una tienda de alimentos naturales y dietética. Incluye navegación por categorías y ofertas, carrito de compras persistente, lista de favoritos, reseñas de clientes con moderación, autenticación con control de roles y un panel de administración completo para gestionar el catálogo.
 
-🔗 **Demo en vivo:** react-ecommerce-snackia-gpqoc8eck-snackia1.vercel.app
+🔗 **Demo en vivo:** [Agregá tu enlace de Vercel acá](react-ecommerce-snackia-ceq115ezh-snackia1.vercel.app)
 
 ---
 
